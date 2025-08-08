@@ -7,6 +7,7 @@ use App\Models\NotaServicio;
 use App\Models\NotaVenta;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Inertia\Inertia;
 
 class DashboardController extends Controller
 {
@@ -28,8 +29,10 @@ class DashboardController extends Controller
             ->where('estado', 'pendiente')
             ->count();
 
-        return view('dashboard.dashboard', compact('totalMascotas', 'ventasHoy', 'citasPendientes'));
-        // return view('dashboard.dashboard');
-
+        return Inertia::render('Dashboard', [
+            'totalMascotas' => $totalMascotas,
+            'ventasHoy' => $ventasHoy,
+            'citasPendientes' => $citasPendientes,
+        ]);
     }
 }

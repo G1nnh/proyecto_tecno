@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Sistema Veterinaria</title>
     <link rel="stylesheet" href="{{asset("css/all.min.css")}}">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         * {
             margin: 0;
@@ -78,47 +79,31 @@
             border-radius: 5px;
             font-size: 1rem;
             cursor: pointer;
-            transition: background 0.3s ease;
-        }
-
-        .btn-login:hover {
-            background: #667eea;
-        }
-
-        .alert {
-            padding: 12px;
-            border-radius: 5px;
-            margin-bottom: 1rem;
-            color: white;
-            background-color: #ef4444;
-        }
-
-        @media (max-width: 480px) {
-            .login-container {
-                margin: 1rem;
-                padding: 1.5rem;
-            }
         }
     </style>
 </head>
 <body>
     <div class="login-container">
         <div class="login-header">
-            <h1>Sistema Veterinaria</h1>
-            <p>Ingrese sus credenciales</p>
+            <h1>Bienvenido</h1>
+            <p>Ingrese sus credenciales para continuar</p>
         </div>
 
-        @if(session('error'))
-            <div class="alert">
-                {{ session('error') }}
+        @if ($errors->any())
+            <div style="color: red; margin-bottom: 1rem;">
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
             </div>
         @endif
 
-        <form method="POST" action="{{ route('login') }}" id="loginForm">
+        <form method="POST" action="{{ route('login') }}">
             @csrf
             <div class="input-group">
-                <i class="fas fa-envelope"></i>
-                <input type="email" name="email" class="form-control" placeholder="Correo electrónico" required>
+                <i class="fas fa-user"></i>
+                <input type="email" name="email" class="form-control" placeholder="Correo" required autofocus>
             </div>
 
             <div class="input-group">
@@ -126,38 +111,9 @@
                 <input type="password" name="password" class="form-control" placeholder="Contraseña" required>
             </div>
 
-            <button type="submit" class="btn-login">Iniciar Sesión</button>
+            <button type="submit" class="btn-login">Ingresar</button>
         </form>
     </div>
-
-    <script>
-        document.getElementById('loginForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const formData = new FormData(this);
-
-            fetch('{{ route("login") }}', {
-                method: 'POST',
-                body: formData,
-                headers: {
-                    'X-Requested-With': 'XMLHttpRequest',
-                    'X-CSRF-TOKEN': document.querySelector('input[name="_token"]').value
-                }
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    window.location.href = data.redirect;
-                } else {
-                    const alert = document.createElement('div');
-                    alert.className = 'alert';
-                    alert.textContent = data.message;
-                    document.querySelector('.login-header').insertAdjacentElement('afterend', alert);
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-            });
-        });
-    </script>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
 </body>
 </html>

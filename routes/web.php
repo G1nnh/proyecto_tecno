@@ -20,6 +20,7 @@ use App\Http\Controllers\RoleController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\UsuarioRolPermisoController;
 use App\Models\UsuarioRolPermiso;
+use Inertia\Inertia;
 
 // Redirect root to login
 Route::get('/', function () {
@@ -129,7 +130,6 @@ Route::prefix('almacenes')->group(function () {
         });
     });
 
-
     Route::prefix('servicios')->group(function () {
         Route::controller(ServicioController::class)->group(function () {
             Route::get('/', 'index')->name('servicios.index');
@@ -140,9 +140,7 @@ Route::prefix('almacenes')->group(function () {
         });
     });
 
-
-
-     Route::prefix('ordenServicios')->group(function () {
+    Route::prefix('ordenServicios')->group(function () {
         Route::controller(OrdenServicioController::class)->group(function () {
             Route::get('/', 'index')->name('ordenServicios.index');
             // Route::post('/', 'store')->name('ordenServicios.store');
